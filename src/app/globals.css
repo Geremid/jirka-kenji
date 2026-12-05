@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --jirka-red: #c11f31;
+  --jirka-ink: #000000;
+  --jirka-terracotta: #964c33;
+  --jirka-blue: #8fadbf;
+  --jirka-paper: #faf7f0;
+  --background: var(--jirka-paper);
+  --foreground: var(--jirka-ink);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: Bahnschrift, Arial, sans-serif;
+  --color-jirka-red: var(--jirka-red);
+  --color-jirka-terracotta: var(--jirka-terracotta);
+  --color-jirka-blue: var(--jirka-blue);
+  --color-jirka-paper: var(--jirka-paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Bahnschrift, Arial, sans-serif;
+}
+
+.page-shell {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.welcome-card {
+  width: min(100%, 42rem);
+  padding: clamp(1.5rem, 6vw, 3.5rem);
+  border: 1px solid rgb(0 0 0 / 12%);
+  border-radius: 1.5rem;
+  background: #fffdfa;
+  box-shadow: 0 1.5rem 5rem rgb(0 0 0 / 7%);
+}
+
+.eyebrow {
+  margin: 0 0 1.25rem;
+  color: var(--jirka-red);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.welcome-card h1 {
+  max-width: 12ch;
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+}
+
+.intro {
+  max-width: 38rem;
+  margin: 1.5rem 0 0;
+  color: rgb(0 0 0 / 72%);
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.status-pill {
+  display: inline-flex;
+  margin: 2rem 0 0;
+  padding: 0.65rem 0.9rem;
+  border-radius: 999px;
+  background: rgb(143 173 191 / 22%);
+  color: var(--jirka-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
