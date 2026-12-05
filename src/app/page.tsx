@@ -11,6 +11,9 @@ export default function Home() {
         <p className="status-pill" role="status">
           Entorno de desarrollo · Catálogo sin publicar
         </p>
+        {process.env.NODE_ENV === "development" && (
+          <a href="/vista-previa" className="mt-5 block underline">Explorar la carta de muestra</a>
+        )}
       </section>
     </main>
   );
