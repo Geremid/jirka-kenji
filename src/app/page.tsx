@@ -1,4 +1,5 @@
 import { connection } from "next/server";
+import PanelKenji from "./kenji/panel";
 
 type Plato = { id: string; category: string; name: string; description: string; price_pen: number; availability: boolean };
 
@@ -24,14 +25,15 @@ export default async function Home() {
         <h1 id="welcome-title">La carta</h1>
         {platos === null ? <p role="alert">No pudimos cargar la carta. Vuelve a intentarlo en un momento.</p>
           : platos.length === 0 ? <p className="intro">Estamos preparando la carta. Consulta los platos disponibles con nuestro personal.</p>
-          : <ul>{platos.map(plato => <li className="mt-6 border-t pt-3" key={plato.id}>
-            <small>{plato.category}</small><h2 className="text-2xl font-semibold">{plato.name}</h2>
+          : <ul>{platos.map(plato => <li id={"plato-"+plato.id} className="mt-6 border-t pt-3" key={plato.id}>
+            <small>{plato.category}</small><h2 className="text-2xl font-semibold"><a href={"/plato/"+encodeURIComponent(plato.id)}>{plato.name}</a></h2>
             <p>{plato.description}</p><p>S/ {plato.price_pen.toFixed(2)} {plato.availability ? "" : "· Agotado"}</p>
           </li>)}</ul>}
         {process.env.NODE_ENV === "development" && (
           <a href="/vista-previa" className="mt-5 block underline">Explorar la carta de muestra</a>
         )}
       </section>
+      <PanelKenji />
     </main>
   );
 }
