@@ -35,7 +35,7 @@ La carta inicia sin publicar, con disponibilidad desconocida y sin medios reales
 
 ## Situación
 
-La base técnica de Next.js está preparada. La interfaz actual es una pantalla de arranque; no representa todavía la carta terminada ni una implementación de Kenji.
+La carta pública consulta Supabase. El personal gestiona precios y estados desde el panel local.
 
 ## Publicación local con Supabase Studio
 
@@ -50,4 +50,14 @@ La primera inicialización aplica la migración e importa 74 borradores en una t
 
 En `.env.local` configura `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY` con la URL de la API local y la clave publicable que indica Supabase. Reinicia Next.js si cambias estas variables.
 
-En Studio local, abre el editor de tablas, selecciona el esquema `kenji_private` y abre `dishes`. Tras revisar un plato, guarda `availability=true` e `is_published=true`. Abre la raíz de la web para verlo. Cambia `availability` a `false` y recarga la carta para ver «Agotado». Vuelve a desmarcar `is_published` para ocultarlo. Studio es una herramienta de desarrollo con acceso administrativo. El panel del personal con cuentas propias corresponde a la siguiente entrega.
+En Studio local, abre el editor de tablas, selecciona el esquema `kenji_private` y abre `dishes`. Tras revisar un plato, guarda `availability=true` e `is_published=true`. Abre la raíz de la web para verlo. Cambia `availability` a `false` y recarga la carta para ver «Agotado». Vuelve a desmarcar `is_published` para ocultarlo. Studio es una herramienta de desarrollo con acceso administrativo.
+## Acceso al panel del personal
+
+Abre `/admin` para editar precios, confirmar disponibilidad y publicar u ocultar platos. En Supabase Studio local, crea la cuenta desde Authentication → Users con el correo de la persona y confirma el correo. Copia su UUID y ejecuta en el editor SQL, sustituyendo el marcador:
+
+```sql
+insert into kenji_private.staff (user_id) values ('UUID_DE_LA_CUENTA') on conflict do nothing;
+```
+
+Para retirar el permiso, elimina esa fila de `kenji_private.staff`. Cada lectura y guardado comprueba la membresía. La sesión del panel dura hasta el vencimiento del token de acceso y después solicita iniciar sesión de nuevo. El historial de cambios de precio y estado se guarda en `kenji_private.catalog_changes`.
+
