@@ -1,6 +1,11 @@
 "use server";
 
 export type Sugerencia = { id:string; name:string; category:string; price_pen:number; description:string };
+export async function explorar(modo:"m2"|"m4", eleccion:string,tipo:string,excluidos:string[]) {
+  return consultar("kenji_explorar",{modo,eleccion,tipo,excluidos}) as Promise<{
+    disponible:boolean;mas:boolean;opciones:string[];platos:(Sugerencia & {motivo:string})[]
+  }>;
+}
 export type Preferencias = {modo:"m1"|"m3"; ingrediente:string; perfil:string; picante:string; curso:string};
 export async function porGustos(p:Preferencias, excluidos:string[]) {
   return consultar("kenji_gustos",{modo:p.modo,ingrediente:p.ingrediente,perfil:p.perfil,picante:p.picante,curso:p.curso,excluidos});
