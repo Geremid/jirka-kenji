@@ -1,3 +1,4 @@
+import {Favorito} from "../../favoritos";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
@@ -12,7 +13,7 @@ export default async function Detalle({params}:{params:Promise<{id:string}>}) {
   return <main className="page-shell"><article className="welcome-card">
     <Link href="/" className="underline">Volver a la carta</Link>
     {plato ? <><p className="eyebrow mt-6">{plato.category}</p><h1>{plato.name}</h1>
-      <p className="intro">{plato.description}</p><p className="mt-4 font-semibold">S/ {plato.price_pen.toFixed(2)} · {plato.availability?"Disponible":"Agotado"}</p></>
+      <p className="intro">{plato.description}</p><p className="mt-4 font-semibold">S/ {plato.price_pen.toFixed(2)} · {plato.availability?"Disponible":"Agotado"}</p><Favorito id={plato.id} nombre={plato.name}/><Link className="block underline" href="/?favoritos=1">Ver favoritos</Link></>
       : <p className="intro">Este plato ya no está publicado.</p>}
   </article></main>;
 }

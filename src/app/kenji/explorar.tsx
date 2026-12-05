@@ -1,4 +1,5 @@
 "use client";
+import {Favorito} from "../favoritos";
 
 import {useState} from "react";
 import {explorar} from "./acciones";
@@ -37,7 +38,7 @@ export default function Explorar({modo}:{modo:"m2"|"m4"}) {
     {paso===3 && resultado && <>
       {!resultado.platos.length && <p>{resultado.disponible?"No encontré platos para esa elección. Puedes cambiar tus preferencias.":"Todavía no hay platos disponibles para recomendar."}</p>}
       <ul>{resultado.platos.map(p=><li key={p.id} className="border-t py-3"><small>{p.category}</small><h4 className="font-bold">{p.name} · S/ {p.price_pen.toFixed(2)}</h4><p>{p.motivo}</p>
-        <a className="underline" href={"/plato/"+encodeURIComponent(p.id)}>Ver plato</a></li>)}</ul>
+        <a className="underline" href={"/plato/"+encodeURIComponent(p.id)}>Ver plato</a><Favorito id={p.id} nombre={p.name}/></li>)}</ul>
       {resultado.mas && <button disabled={ocupado} className="mr-4 underline" onClick={()=>consultar(primera,segunda,vistos)}>Ver otras opciones</button>}
     </>}
     {paso>1 && <button disabled={ocupado} className="my-3 underline" onClick={()=>{ir(1);avisar("");}}>{paso===2?"Volver":"Cambiar mis preferencias"}</button>}

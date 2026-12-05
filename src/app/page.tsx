@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import PanelKenji from "./kenji/panel";
 
-type Plato = { id: string; category: string; name: string; description: string; price_pen: number; availability: boolean };
+import Carta, {type Plato} from "./carta";
 
 async function obtenerCarta(): Promise<Plato[] | null> {
   const url = process.env.SUPABASE_URL;
@@ -15,20 +15,17 @@ async function obtenerCarta(): Promise<Plato[] | null> {
   } catch { return null; }
 }
 
-export default async function Home() {
+export default async function Home({searchParams}:{searchParams:Promise<{favoritos?:string}>}) {
   await connection();
   const platos = await obtenerCarta();
+  const guardados=(await searchParams).favoritos==="1";
   return (
-    <main className="page-shell">
-      <section className="welcome-card" aria-labelledby="welcome-title">
+    <main className="mx-auto max-w-5xl px-5 pt-8 pb-24">
+      <section className="min-w-0" aria-labelledby="welcome-title">
         <p className="eyebrow">JIRKA NIKKEI · HUARAZ</p>
-        <h1 id="welcome-title">La carta</h1>
+        <h1 id="welcome-title" className="text-5xl font-bold">{guardados?"Mis favoritos":"La carta"}</h1>
         {platos === null ? <p role="alert">No pudimos cargar la carta. Vuelve a intentarlo en un momento.</p>
-          : platos.length === 0 ? <p className="intro">Estamos preparando la carta. Consulta los platos disponibles con nuestro personal.</p>
-          : <ul>{platos.map(plato => <li id={"plato-"+plato.id} className="mt-6 border-t pt-3" key={plato.id}>
-            <small>{plato.category}</small><h2 className="text-2xl font-semibold"><a href={"/plato/"+encodeURIComponent(plato.id)}>{plato.name}</a></h2>
-            <p>{plato.description}</p><p>S/ {plato.price_pen.toFixed(2)} {plato.availability ? "" : "· Agotado"}</p>
-          </li>)}</ul>}
+          : <Carta platos={platos} guardados={guardados}/>}
         {process.env.NODE_ENV === "development" && (
           <a href="/vista-previa" className="mt-5 block underline">Explorar la carta de muestra</a>
         )}

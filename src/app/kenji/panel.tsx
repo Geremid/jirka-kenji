@@ -1,4 +1,5 @@
 "use client";
+import {Favorito} from "../favoritos";
 
 import { useRef, useState } from "react";
 import { recomendar, type Sugerencia } from "./acciones";
@@ -39,7 +40,7 @@ export default function PanelKenji() {
       <div className="flex flex-wrap gap-2">{opciones.map(([id,texto])=><button key={id} disabled={cargando} aria-pressed={opcion===id} className="rounded-full border px-3 py-2 aria-pressed:bg-black aria-pressed:text-white" onClick={()=>buscar(id,[])}>{texto}</button>)}</div>
       <p role="status" className="mt-4">{cargando?"Consultando la carta…":mensaje}</p>
       <ul>{platos.map(p=><li key={p.id} className="border-t py-3"><small>{p.category}</small><h3 className="font-bold">{p.name} · S/ {p.price_pen.toFixed(2)}</h3><p>{p.description}</p>
-        <a className="underline" href={"/plato/"+encodeURIComponent(p.id)}>Ver plato</a></li>)}</ul>
+        <a className="underline" href={"/plato/"+encodeURIComponent(p.id)}>Ver plato</a><Favorito id={p.id} nombre={p.name}/></li>)}</ul>
       {mas && <button className="underline" onClick={()=>buscar(opcion,vistos)}>Ver otras opciones</button>}
       </>}
     </dialog>

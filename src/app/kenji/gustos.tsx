@@ -1,4 +1,5 @@
 "use client";
+import {Favorito} from "../favoritos";
 
 import { useState } from "react";
 import { porGustos, type Preferencias, type Sugerencia } from "./acciones";
@@ -47,7 +48,7 @@ export default function Gustos({modo}:{modo:Preferencias["modo"]}) {
       {paso>0 && <button className="mt-4 underline" onClick={()=>avanzar(paso-1)}>Volver</button>}</> :
       <><p role="status">{ocupado?"Consultando la carta…":mensaje}</p>
         {["vegetariano","vegano"].includes(p.ingrediente) && <p className="my-3 text-sm">Opciones según su preparación base. Confirma las salsas y cualquier restricción con nuestro personal.</p>}
-        <ul>{platos.map(d=><li key={d.id} className="border-t py-3"><small>{d.category}</small><h3 className="font-bold">{d.name} · S/ {d.price_pen.toFixed(2)}</h3><p>{d.description}</p><a className="underline" href={"/plato/"+encodeURIComponent(d.id)}>Ver plato</a></li>)}</ul>
+        <ul>{platos.map(d=><li key={d.id} className="border-t py-3"><small>{d.category}</small><h3 className="font-bold">{d.name} · S/ {d.price_pen.toFixed(2)}</h3><p>{d.description}</p><a className="underline" href={"/plato/"+encodeURIComponent(d.id)}>Ver plato</a><Favorito id={d.id} nombre={d.name}/></li>)}</ul>
         {mas && <button disabled={ocupado} className="mr-4 underline" onClick={()=>consultar(p,vistos)}>Ver otras opciones</button>}
         <button disabled={ocupado} className="underline" onClick={()=>avanzar(0)}>Cambiar mis preferencias</button>
       </>}
